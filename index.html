@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<!-- Romantic handwriting font -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4b3f2f,#6b705c,#a5a58d);
+    font-family:'Quicksand',sans-serif;
+    overflow:hidden;
+}
+
+/* floating hearts */
+.heartbg{
+    position:absolute;
+    color:rgba(255,255,255,0.15);
+    animation:float 10s linear infinite;
+    font-size:22px;
+}
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* letter card */
+.container{
+    position:relative;
+    background:rgba(255,248,220,0.93);
+    color:#3b3228;
+    padding:55px;
+    border-radius:22px;
+    max-width:680px;
+    box-shadow:0 15px 60px rgba(0,0,0,0.4);
+    backdrop-filter:blur(6px);
+    animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* romantic title */
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:46px;
+    margin-bottom:25px;
+}
+
+#message{
+    font-size:24px;
+    min-height:150px;
+    margin-bottom:30px;
+    line-height:1.7;
+}
+
+/* buttons */
+button{
+    padding:14px 32px;
+    font-size:17px;
+    border:none;
+    border-radius:14px;
+    background:#6b705c;
+    color:white;
+    cursor:pointer;
+    margin:6px;
+    transition:.25s;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
+
+button:hover{
+    background:#a5a58d;
+    transform:translateY(-2px);
+}
+
+#forgiveBtn{display:none;}
+#yesButtons{display:none;}
+.heart{display:none; font-size:45px; margin-top:15px;}
+
+</style>
+</head>
+
+<body>
+
+<!-- floating hearts -->
+<div class="heartbg" style="left:10%">❤</div>
+<div class="heartbg" style="left:25%; animation-delay:2s;">❤</div>
+<div class="heartbg" style="left:40%; animation-delay:4s;">❤</div>
+<div class="heartbg" style="left:60%; animation-delay:1s;">❤</div>
+<div class="heartbg" style="left:75%; animation-delay:5s;">❤</div>
+<div class="heartbg" style="left:90%; animation-delay:3s;">❤</div>
+
+<div class="container">
+
+<h1>To My 🧁</h1>
+
+<div id="message">Click below…</div>
+
+<button id="continueBtn" onclick="startStory()">Continue</button>
+
+<button id="forgiveBtn" onclick="showChoices()">Can you forgive me?</button>
+
+<div id="yesButtons">
+    <button id="yes1" onclick="yesStep1()">Yes</button>
+    <button id="yes2" onclick="yesStep2()">Yes please</button>
+</div>
+
+<div class="heart" id="heart">❤️</div>
+
+</div>
+
+<audio id="bgmusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const messages = [
+"I've been thinking a lot… and I need to start with this 😔.",
+"I'm truly sorry, my love 🤍.",
+"I hurt you, and I hate that I became the reason for your pain.",
+"I didn't only wrong you… I also wronged Jesus by how I treated someone He entrusted to me.",
+"I've been praying and asking Him to forgive me, and to change my heart, not just my words 🙏🏾.",
+"This has humbled me. I see things differently now.",
+"You never deserved tears because of me.",
+"I don't want to ever see you crying again unless they're tears of joy.",
+"I love you deeply, more than I've showed you 💛.",
+"I won't stop loving you.",
+"Aki siwezi babes😢, siweziiii😭😭.",
+"I want to love you the way God expects me to love you.",
+"Please never stop being the woman God is making you to be 🥹.",
+"I won't pay mind to the lies of the enemy anymore.",
+"I don't need another baby 🥺.",
+"I don't want another cupcake 🧁.",
+"I don't need any other Sharlene.",
+"Except You 🫵🏾.",
+"From all the women in this world, I will always choose you.",
+"You are the woman God knew I needed.",
+"And now you are the woman that I want and need by my side 🥺.",
+"So if your heart can… I would really like another chance to do better."
+];
+
+let index=0;
+let typing=false;
+
+function typeWriter(text,i=0){
+    if(i<text.length){
+        document.getElementById("message").innerHTML+=text.charAt(i);
+        setTimeout(()=>typeWriter(text,i+1),38);
+    }else{typing=false;}
+}
+
+function startStory(){
+document.getElementById("bgmusic").play();
+
+if(typing)return;
+typing=true;
+
+document.getElementById("message").innerHTML="";
+
+if(index<messages.length){
+    typeWriter(messages[index]);
+    index++;
+}
+
+if(index===messages.length){
+    document.getElementById("continueBtn").style.display="none";
+    document.getElementById("forgiveBtn").style.display="inline-block";
+    document.getElementById("heart").style.display="block";
+}
+}
+
+function showChoices(){
+document.getElementById("forgiveBtn").style.display="none";
+document.getElementById("yesButtons").style.display="block";
+document.getElementById("message").innerHTML="I really mean it…";
+}
+
+/* button progression */
+
+function yesStep1(){
+document.getElementById("yes1").innerText="Yes please";
+document.getElementById("yes2").innerText="Yes pwirry pwease";
+}
+
+function yesStep2(){
+document.getElementById("yes1").innerText="Yes pwirry pwease";
+document.getElementById("yes2").style.display="none";
+document.getElementById("yes1").onclick=finalYes;
+}
+
+function finalYes(){
+document.getElementById("message").innerHTML="You just made me the happiest person alive. I promise to do better every day ❤️";
+document.getElementById("yesButtons").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
